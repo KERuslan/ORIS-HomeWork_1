@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Players.Mobile.Models"
+    x:Class="Players.Mobile.MainPage"
+    BackgroundColor="#F1F5F9" Title="Игроки">
+    <!-- Тут четыре строки: заголовок, кнопка, статус и список. -->
+    <!-- Звёздочка в последней строке отдаёт списку оставшуюся высоту. -->
+    <Grid Padding="20" RowDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="16">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="Игроки" FontSize="30"
+                   FontAttributes="Bold" TextColor="#0F172A" />
+            <Label Text="Имя и очки каждого игрока"
+                   FontSize="14" TextColor="#475569" />
+        </VerticalStackLayout>
+        <!-- По нажатию вызываем OnReloadClicked из MainPage.xaml.cs. -->
+        <Button x:Name="ReloadButton" Grid.Row="1"
+                Text="Обновить список" Clicked="OnReloadClicked"
+                BackgroundColor="#2563EB" TextColor="White"
+                CornerRadius="14" HeightRequest="48" />
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*"
+              ColumnSpacing="10">
+            <ActivityIndicator x:Name="Loader" Color="#2563EB"
+                               IsVisible="False" />
+            <Label x:Name="StatusLabel" Grid.Column="1"
+                   Text="Нажмите Обновить список"
+                   TextColor="#475569" FontSize="13"
+                   VerticalOptions="Center" />
+        </Grid>
+        <!-- Сюда передаём игроков через ItemsSource в C# коде. -->
+        <CollectionView x:Name="PlayersView" Grid.Row="3"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <!-- Span=2 значит, что плитки идут в два столбца. -->
+                <GridItemsLayout Orientation="Vertical" Span="2"
+                    HorizontalItemSpacing="12"
+                    VerticalItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="Список игроков пуст"
+                       Margin="0,24" TextColor="#64748B"
+                       HorizontalTextAlignment="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <!-- Этот шаблон повторяется для каждого игрока. -->
+                <!-- Binding берёт Name и Score из объекта PlayerDto. -->
+                <DataTemplate x:DataType="models:PlayerDto">
+                    <Border BackgroundColor="White"
+                            Stroke="#E2E8F0" StrokeThickness="1"
+                            Padding="16" MinimumHeightRequest="140">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding Name}" FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#0F172A" />
+                            <Label Text="{Binding Score}" FontSize="30"
+                                   FontAttributes="Bold"
+                                   TextColor="#2563EB" />
+                            <Label Text="очков" FontSize="12"
+                                   TextColor="#64748B" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

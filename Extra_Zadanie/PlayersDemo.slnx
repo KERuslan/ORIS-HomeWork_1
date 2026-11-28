@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Players.Api/Players.Api.csproj" />
+  <Project Path="Players.Mobile/Players.Mobile.csproj" />
+</Solution>
