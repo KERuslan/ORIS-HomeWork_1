@@ -1,0 +1,6 @@
+Integrated Steam form: POST /auth/login, login/password parameters, fetch handler verified
+Protected profile: Steam page, data-profile=true, POST logout handler
+Logout: profile denied with 401
+Browser: invalid password displayed inside original form; student/test123 opened Steam-styled profile; logout returned to original login page
+Original Steam files: all 67 SHA256 hashes match
+MSTest: 52 passed, 0 failed, 0 skipped
