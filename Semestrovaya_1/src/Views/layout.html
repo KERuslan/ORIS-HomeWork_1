@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Остров, который объединяет. Правила Катана, ресурсы и комнаты для 3–6 игроков.">
+        <title>{{Title}} CATAN</title>
+        <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="/assets/site.css">
+        <script src="/assets/site.js" defer></script>
+    </head>
+    <body>
+        <a class="skip" href="#main">К содержимому</a>
+        <header class="header">
+            <a class="brand" href="/" aria-label="Катан — главная"><img src="/assets/mark.svg" alt="">CATAN<span>КОЛОНИЗАТОРЫ</span></a>
+            <nav aria-label="Основная навигация"><a href="/rules">Правила игры</a><a href="/resources">Ресурсы и местность</a><a href="/journal">Дневник</a><a href="/rooms">Комнаты</a></nav>
+            <a class="button small outline" href="/game">Игровой стол <span class="beta">ALPHA</span></a>
+        </header>
+        <main id="main">
+            {{#if Error}}
+                <div class="notice error" role="alert">{{Error}}</div>
+            {{/if}}
+            {{{Body}}}
+        </main>
+        <footer>
+            <a class="brand" href="/">CATAN</a>
+            <p>Неофициальный учебный проект.<br>По настольной игре Клауса Тойбера.</p>
+            <span>Исследуйте. Торгуйте. Стройте.</span>
+        </footer>
+        <div id="toast" role="status" aria-live="polite"></div>
+    </body>
+</html>

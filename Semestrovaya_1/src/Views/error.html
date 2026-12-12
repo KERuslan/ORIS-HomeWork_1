@@ -1,0 +1,9 @@
+<section class="error-page">
+    <div class="error-symbol">
+        {{#if Data.Code}}{{Data.Code}}{{else}}404{{/if}}
+    </div>
+    <span class="eyebrow">CATAN ALPHA</span>
+    <h1>{{Title}}</h1>
+    <p>{{Data.Message}}</p>
+    <div class="actions"><a class="button" href="/">На главную</a><a class="button outline" href="/rooms">Комнаты</a></div>
+</section>

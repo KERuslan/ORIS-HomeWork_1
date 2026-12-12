@@ -1,0 +1,21 @@
+<section class="login-shell">
+    <div>
+        <span class="eyebrow">КАПИТАНСКАЯ РУБКА</span>
+        <h1>Держите курс<br>на <em>новые истории.</em></h1>
+        <p>Управляйте материалами, ресурсами и комнатами острова.</p>
+    </div>
+    <form class="panel" method="post" action="/login">
+        <h2>Вход администратора</h2>
+        <input type="hidden" name="csrf" value="{{Csrf}}">
+        <label>
+            Логин
+            <input name="login" autocomplete="username" required maxlength="40">
+        </label>
+        <label>
+            Пароль
+            <input type="password" name="password" autocomplete="current-password" required maxlength="200">
+        </label>
+        <button class="button">Войти</button>
+        <p class="form-status" aria-live="polite"></p>
+    </form>
+</section>

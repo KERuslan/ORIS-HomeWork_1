@@ -1,0 +1,43 @@
+<section class="section narrow">
+    <a href="/admin?kind={{Data.Kind}}">Назад к записям</a>
+    <h1 class="editor-title">Редактор</h1>
+    <form action="/admin/save" method="post" class="panel">
+        <input type="hidden" name="csrf" value="{{Csrf}}">
+        <input type="hidden" name="kind" value="{{Data.Kind}}">
+        <input type="hidden" name="id" value="{{Data.Id}}">
+        {{#each Data.Fields}}
+            {{#if Picker}}
+                <fieldset class="asset-picker">
+                    <legend>{{Label}}</legend>
+                    <div class="asset-options">
+                        {{#each Choices}}
+                            <label class="asset-choice">
+                                <input type="radio" name="{{Field}}" value="{{Key}}" required {{#if Selected}}checked{{/if}}>
+                                <img src="{{Image}}" alt="">
+                                <span>{{Label}}</span>
+                            </label>
+                        {{/each}}
+                    </div>
+                </fieldset>
+            {{else}}
+                {{#if Check}}
+                    <label class="checkbox">
+                        <input type="checkbox" name="{{Key}}" value="true" {{#if Checked}}checked{{/if}}>
+                        {{Label}}
+                    </label>
+                {{else}}
+                    <label>
+                        {{Label}}
+                        {{#if Long}}
+                            <textarea name="{{Key}}" rows="6" {{#if Required}}required{{/if}} maxlength="{{MaxLength}}" data-count>{{Value}}</textarea>
+                        {{else}}
+                            <input name="{{Key}}" value="{{Value}}" {{#if Required}}required{{/if}} maxlength="{{MaxLength}}">
+                        {{/if}}
+                    </label>
+                {{/if}}
+            {{/if}}
+        {{/each}}
+        <button class="button">Сохранить изменения</button>
+        <p class="form-status" aria-live="polite"></p>
+    </form>
+</section>

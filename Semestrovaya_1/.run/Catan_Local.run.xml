@@ -1,0 +1,21 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Catan Local" type="DotNetProject" factoryName=".NET Project">
+    <option name="EXE_PATH" value="$PROJECT_DIR$/src/bin/Debug/net9.0/Catan.exe" />
+    <option name="PROGRAM_PARAMETERS" value="" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/src" />
+    <option name="PASS_PARENT_ENVS" value="1" />
+    <option name="USE_EXTERNAL_CONSOLE" value="0" />
+    <option name="PROJECT_PATH" value="$PROJECT_DIR$/src/Catan.csproj" />
+    <option name="PROJECT_EXE_PATH_TRACKING" value="1" />
+    <option name="PROJECT_ARGUMENTS_TRACKING" value="1" />
+    <option name="PROJECT_WORKING_DIRECTORY_TRACKING" value="1" />
+    <option name="PROJECT_KIND" value="DotNetCore" />
+    <option name="PROJECT_TFM" value="net9.0" />
+    <envs>
+      <env name="CATAN_DB" value="Host=127.0.0.1;Port=55435;Database=catan;Username=catan" />
+      <env name="CATAN_URL" value="http://127.0.0.1:8080/" />
+      <env name="CATAN_ADMIN_PASSWORD" value="Catan-Captain-2026!" />
+    </envs>
+    <method v="2"><option name="Build" /></method>
+  </configuration>
+</component>

@@ -1,0 +1,10 @@
+<section class="page-intro">
+    <span class="eyebrow">ЗАПИСКИ С ОСТРОВА</span>
+    <h1>Дневник <em>колонизатора.</em></h1>
+    <p>Идеи, подсказки и маленькие открытия для вашей следующей партии.</p>
+</section>
+<section class="section">
+    <div class="article-grid">
+        {{#each Data}}<a class="article-card" href="/article?slug={{Slug}}"><span class="tag">{{Category}}</span><h2>{{Title}}</h2><p>{{Summary}}</p><span class="read-link">Читать материал</span></a>{{/each}}
+    </div>
+</section>

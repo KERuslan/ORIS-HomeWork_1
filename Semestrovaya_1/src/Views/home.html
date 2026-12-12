@@ -1,0 +1,51 @@
+<section class="hero">
+    <div class="hero-copy">
+        <div class="eyebrow"><span class="line"></span> НАСТОЛЬНАЯ ИГРА ДЛЯ 3–6 ИГРОКОВ</div>
+        <h1>Катан.<br>Стройте, торгуйте,<br><em>договаривайтесь.</em></h1>
+        <p>Осваивайте новые земли, стройте города<br>и находите союзников. Добро пожаловать на Катан.</p>
+        <div class="actions"><a class="button" href="/rooms">Собрать компанию</a><a class="text-link" href="/rules">Изучить правила</a></div>
+        <div class="hero-facts"><span><b>3–6</b> игроков</span><span><b>60–120</b> минут</span><span><b>10+</b> лет</span></div>
+    </div>
+    <div class="island-label"><span>✦</span> БАЗОВАЯ ИГРА И ДОПОЛНЕНИЕ 5–6</div>
+    <div class="coordinates">CATAN ISLAND / 05 : 06</div>
+</section>
+<section class="expansion-strip">
+    <div class="hex-mini">6</div>
+    <div>
+        <span class="eyebrow">БОЛЬШЕ МЕСТА ДЛЯ ДРУЗЕЙ</span>
+        <h2>Большой остров. Большая компания.</h2>
+    </div>
+    <p>Дополнение на 5–6 игроков: новые земли<br>и строительство после каждого хода.</p>
+    <a class="text-link" href="/rules#expansion">Что меняется в игре</a>
+</section>
+<section class="section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">СЫРЬЁ И ЗЕМЛИ ОСТРОВА</span>
+            <h2>Ресурсы и местность</h2>
+        </div>
+        <a class="text-link" href="/resources">Открыть атлас</a>
+    </div>
+    <div class="resources-grid">
+        {{#each Data.Resources}}<a class="resource-card {{Icon}}" href="/resources#resource-{{Id}}"><span class="resource-terrain">{{Terrain}}</span><img src="{{Image}}" alt=""><h3>{{Name}}</h3><span>Подробнее</span></a>{{/each}}
+    </div>
+</section>
+<section class="section journal-home">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">ОТ ПЕРВОГО ПОСЕЛЕНИЯ ДО ПОБЕДЫ</span>
+            <h2>Дневник колонизатора</h2>
+        </div>
+        <a class="text-link" href="/journal">Все материалы</a>
+    </div>
+    <div class="article-grid">
+        {{#each Data.Articles}}<a class="article-card" href="/article?slug={{Slug}}"><span class="tag">{{Category}}</span><h3>{{Title}}</h3><p>{{Summary}}</p><span class="read-link">Читать материал</span></a>{{/each}}
+    </div>
+</section>
+<section class="bottom-cta">
+    <span class="eyebrow">ЗА ОДНИМ СТОЛОМ</span>
+    <h2>Соберите игроков в комнате.</h2>
+    <p>Создайте комнату для своей компании и загляните на будущий игровой стол.</p>
+    <a class="button" href="/rooms">Выбрать комнату</a>
+    <span class="muted">Сейчас комнат: {{Data.Rooms}}</span>
+</section>

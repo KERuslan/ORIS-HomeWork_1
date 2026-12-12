@@ -1,0 +1,55 @@
+<section class="page-intro">
+    <span class="eyebrow">АТЛАС ОСТРОВА</span>
+    <h1>Ресурсы<br>и <em>местность.</em></h1>
+    <p>Лес даёт древесину, горы — руду, а пустыня не приносит сырья. Выберите карточку, чтобы узнать подробнее.</p>
+</section>
+<section class="section atlas-grid">
+    {{#each Data}}
+        <article class="atlas-card" id="resource-{{Id}}">
+            <button class="atlas-picture resource-open" data-resource="resource-dialog-{{Id}}" aria-label="Подробнее: {{Terrain}}"><img src="/assets/hex-{{Hex}}.png" alt="Гекс: {{Terrain}}" loading="lazy"></button>
+            <div class="atlas-copy">
+                <span class="eyebrow">{{Terrain}}</span>
+                <h2><img class="atlas-symbol" src="{{Image}}" alt="">{{Name}}</h2>
+                <p>{{Description}}</p>
+                <button class="quiet resource-open" data-resource="resource-dialog-{{Id}}">Подробнее <span aria-hidden="true">↗</span></button>
+            </div>
+            <dialog id="resource-dialog-{{Id}}" class="resource-dialog atlas-dialog">
+                <form method="dialog"><button class="quiet" aria-label="Закрыть">Закрыть ×</button></form>
+                <div class="atlas-dialog-grid">
+                    <img class="atlas-hex" src="/assets/hex-{{Hex}}.png" alt="Гекс: {{Terrain}}">
+                    <div>
+                        <span class="eyebrow">{{Terrain}}</span>
+                        <h2>{{Name}}</h2>
+                        <p class="article-body">{{Details}}</p>
+                        <h3>Как работает гекс</h3>
+                        <p class="article-body">{{HexDetails}}</p>
+                    </div>
+                </div>
+            </dialog>
+        </article>
+    {{/each}}
+</section>
+<section class="section">
+    <div class="section-heading">
+        <h2>Что можно построить</h2>
+        <a href="/rules#building">Правила строительства</a>
+    </div>
+    <div class="cost-grid">
+        <article>
+            <h3>Дорога</h3>
+            <p>1 древесина + 1 кирпич</p>
+        </article>
+        <article>
+            <h3>Поселение</h3>
+            <p>По 1 древесине, кирпичу, шерсти и зерну</p>
+        </article>
+        <article>
+            <h3>Город</h3>
+            <p>3 руды + 2 зерна</p>
+        </article>
+        <article>
+            <h3>Карта развития</h3>
+            <p>По 1 руде, шерсти и зерну</p>
+        </article>
+    </div>
+</section>

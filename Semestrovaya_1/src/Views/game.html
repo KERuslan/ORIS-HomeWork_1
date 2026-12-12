@@ -1,0 +1,51 @@
+<section class="game-top">
+    <div>
+        <span class="eyebrow">ИГРОВОЙ СТОЛ ПРЕДПРОСМОТР</span>
+        <h1>{{Data.Name}}</h1>
+    </div>
+    <a class="button outline small" href="/rooms">К комнатам</a>
+</section>
+<div class="game-notice">Это заготовка будущей игры. Можно изучать поле и пробовать кубики; ходы, торговля и сетевая партия пока не реализованы.</div>
+<section class="game-layout">
+    <aside class="game-side panel">
+        <span class="eyebrow">ВАША КОМПАНИЯ</span>
+        <h2>До {{Data.Capacity}} игроков</h2>
+        <div class="player">
+            <span class="avatar">К</span>
+            <div><b>{{Data.Host}}</b><small>Организатор комнаты</small></div>
+        </div>
+        <p>{{Data.Description}}</p>
+        <div class="empty-seat">Места будущих игроков</div>
+        <a href="/rules#expansion">Правила для 5–6 игроков</a>
+        <hr>
+        <span class="eyebrow">ПЛАН ПАРТИИ</span>
+        <ol class="phases">
+            <li>Сбор сырья</li>
+            <li>Торговля</li>
+            <li>Строительство</li>
+            <li>Внеочередное строительство*</li>
+        </ol>
+        <small>* Для 5–6 игроков</small>
+    </aside>
+    <div class="board-wrap">
+        <div class="board-toolbar">
+            <span>Карта острова</span>
+            <div><button id="board-reset" class="quiet">Сбросить вид</button><button id="board-zoom" class="quiet">Приблизить</button></div>
+        </div>
+        <svg id="board" data-capacity="{{Data.Capacity}}" viewBox="0 0 720 650" role="img" aria-label="Демонстрационное поле Катана"></svg>
+        <p class="board-caption">Нажмите на гекс, чтобы узнать о ландшафте</p>
+    </div>
+    <aside class="game-side">
+        <div class="panel">
+            <span class="eyebrow">КОМПАС ИССЛЕДОВАТЕЛЯ</span>
+            <h2 id="tile-name">Неизведанные земли</h2>
+            <p id="tile-info" aria-live="polite">Выберите любой гекс на карте. Здесь появится описание ресурса.</p>
+        </div>
+        <div class="panel dice-panel">
+            <span class="eyebrow">ПРОБНЫЙ БРОСОК</span>
+            <div id="dice" aria-live="polite">⚄ ⚂</div>
+            <button class="button" id="roll-dice">Бросить кубики</button>
+            <p id="dice-result">Демонстрация, не игровой ход</p>
+        </div>
+    </aside>
+</section>

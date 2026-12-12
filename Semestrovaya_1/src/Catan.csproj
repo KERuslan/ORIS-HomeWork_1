@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Catan.Framework/Catan.Framework.csproj" />
+    <ProjectReference Include="../Catan.HtmlTemplating/Catan.HtmlTemplating.csproj" />
+    <ProjectReference Include="../Catan.ORM/Catan.ORM.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views/**;wwwroot/**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../sql/*.sql" Link="sql/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="settings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
+    <data-source source="LOCAL" name="Catan Local PostgreSQL" uuid="6b6f1f36-3833-4a12-918c-792b356644c1">
+      <driver-ref>postgresql</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
+      <jdbc-url>jdbc:postgresql://127.0.0.1:55435/catan</jdbc-url>
+    </data-source>
+    <data-source source="LOCAL" name="Catan Docker PostgreSQL" uuid="6b6f1f36-3833-4a12-918c-792b356644c2">
+      <driver-ref>postgresql</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
+      <jdbc-url>jdbc:postgresql://127.0.0.1:55434/catan</jdbc-url>
+    </data-source>
+    <data-source source="LOCAL" name="catan@127.0.0.1" uuid="5cd9714c-bc80-496a-83c3-9a32083c13e2">
+      <driver-ref>postgresql</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
+      <jdbc-url>jdbc:postgresql://127.0.0.1:55435/catan</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+  </component>
+</project>

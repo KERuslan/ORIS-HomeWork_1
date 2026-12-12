@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: catan
+      POSTGRES_USER: catan
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:55434:5432"
+    volumes:
+      - catan-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catan -d catan"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      CATAN_URL: http://+:8080/
+      CATAN_DB: Host=db;Database=catan;Username=catan;Password=${POSTGRES_PASSWORD}
+      CATAN_ADMIN_PASSWORD: ${CATAN_ADMIN_PASSWORD:?Set CATAN_ADMIN_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  catan-data:

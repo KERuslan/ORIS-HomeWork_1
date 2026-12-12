@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Catan Local": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "CATAN_ADMIN_PASSWORD": "Catan-Captain-2026!",
+        "CATAN_URL": "http://127.0.0.1:8080/",
+        "CATAN_DB": "Host=127.0.0.1;Port=55435;Database=catan;Username=catan"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+**/bin
+**/obj
+.git
+.env
+tests
+*.zip
+.local
+
+.idea
+.run
