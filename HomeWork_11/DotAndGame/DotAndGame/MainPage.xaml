@@ -1,0 +1,26 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DotAndGame.MainPage" Title="DotAndGame">
+    <Grid Padding="24">
+        <VerticalStackLayout x:Name="Login" Spacing="16" MaximumWidthRequest="360" VerticalOptions="Center">
+            <Label Text="DotAndGame" FontSize="32" FontAttributes="Bold" />
+            <Entry x:Name="NameEntry" Placeholder="Введите ваше имя" Completed="Connect" />
+            <Button x:Name="ConnectButton" Text="Подключиться" Clicked="Connect" BackgroundColor="#2359BA" TextColor="White" />
+            <Label x:Name="ErrorLabel" TextColor="#DC5148" />
+        </VerticalStackLayout>
+        <Grid x:Name="ContentGrid" IsVisible="False" RowDefinitions="Auto,*,Auto" RowSpacing="16">
+            <Label x:Name="UserNameLabel" FontSize="24" FontAttributes="Bold" />
+            <CollectionView Grid.Row="1" x:Name="Items" ItemsUpdatingScrollMode="KeepLastItemInView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Padding="4,6" Text="{Binding .}" FontSize="16" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Entry x:Name="MessageEntry" Placeholder="Сообщение" Completed="Send" />
+                <Button Grid.Column="1" Text="Отправить" Clicked="Send" BackgroundColor="#2359BA" TextColor="White" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
