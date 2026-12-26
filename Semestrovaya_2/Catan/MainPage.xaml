@@ -1,0 +1,77 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Catan.MainPage" BackgroundColor="#412519" Title="Катан">
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#462512"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#EBD09B"/>
+            <Setter Property="TextColor" Value="#4C2718"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="BorderColor" Value="#B78949"/>
+            <Setter Property="BorderWidth" Value="1"/>
+            <Setter Property="Padding" Value="9,9"/>
+            <Setter Property="MinimumHeightRequest" Value="38"/>
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="#FFF9E8"/>
+            <Setter Property="TextColor" Value="#132F35"/>
+            <Setter Property="PlaceholderColor" Value="#6D7873"/>
+            <Setter Property="HeightRequest" Value="44"/>
+        </Style>
+    </ContentPage.Resources>
+    <Grid x:Name="LayoutGrid" ColumnDefinitions="*,376" RowDefinitions="*,0" SizeChanged="Resize">
+        <Grid x:Name="Map" RowDefinitions="Auto,Auto,*,Auto">
+            <Grid ColumnDefinitions="Auto,*,Auto" Padding="19,6" ColumnSpacing="14" BackgroundColor="#792618">
+                <Label Text="КАТАН" FontFamily="Georgia" FontAttributes="Bold" CharacterSpacing="3" FontSize="30" TextColor="#FFDA92" VerticalOptions="Center"/>
+                <Label Grid.Column="1" x:Name="Turn" Text="Игра для четверых" TextColor="#F9F4E7" FontSize="17" VerticalOptions="Center" LineBreakMode="TailTruncation"/>
+                <HorizontalStackLayout Grid.Column="2" Spacing="8">
+                    <GraphicsView x:Name="Dice" WidthRequest="106" HeightRequest="56" BackgroundColor="Transparent"/>
+                    <Label x:Name="Total" FontFamily="Georgia" FontSize="25" TextColor="#FFE4A1" VerticalOptions="Center" FontAttributes="Bold"/>
+                </HorizontalStackLayout>
+            </Grid>
+            <Grid Grid.Row="1" x:Name="Seats" ColumnDefinitions="*,*,*,*" ColumnSpacing="2" IsVisible="False"/>
+            <GraphicsView Grid.Row="2" x:Name="Field" StartInteraction="Touch"/>
+            <Grid Grid.Row="3" x:Name="Hand" ColumnDefinitions="*,*,*,*,*" Padding="15,10" ColumnSpacing="8" IsVisible="False"/>
+        </Grid>
+        <Grid x:Name="Panel" Grid.Column="1" BackgroundColor="#F9EDCD" Padding="21,18">
+            <ScrollView x:Name="Login">
+                <VerticalStackLayout Spacing="11" VerticalOptions="Center">
+                    <Label Text="Катан" FontFamily="Georgia" FontSize="47" FontAttributes="Bold"/>
+                    <Label Text="Первый, кто наберёт 10 очков в свой ход, выигрывает партию." Margin="0,0,0,16" TextColor="#674229"/>
+                    <Label Text="Ник" FontAttributes="Bold"/>
+                    <Entry x:Name="Nick" Placeholder="До 18 букв и цифр" MaxLength="18"/>
+                    <Label Text="Адрес сервера" FontAttributes="Bold"/>
+                    <Entry x:Name="Host" Text="127.0.0.1"/>
+                    <Label Text="Код из окна сервера" FontAttributes="Bold"/>
+                    <Entry x:Name="Code" Placeholder="12 символов" MaxLength="12" Completed="Connect"/>
+                    <Button x:Name="Join" Text="Занять место" BackgroundColor="#902B17" TextColor="White" FontAttributes="Bold" HeightRequest="48" Margin="0,8,0,0" Clicked="Connect"/>
+                    <Label x:Name="Error" TextColor="#A53420"/>
+                    <Label Text="Игра начнётся, когда за столом соберутся четверо." TextColor="#674229"/>
+                </VerticalStackLayout>
+            </ScrollView>
+            <Grid x:Name="Table" IsVisible="False" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label x:Name="Identity" FontSize="22" FontFamily="Georgia" LineBreakMode="TailTruncation" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="Выйти" BackgroundColor="Transparent" Clicked="ExitGame"/>
+                </Grid>
+                <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="4">
+                    <Button x:Name="TurnButton" Text="Ход" Clicked="ShowTurn"/>
+                    <Button x:Name="PlayersButton" Text="Игроки" Grid.Column="1" Clicked="ShowPlayers"/>
+                    <Button x:Name="ChatButton" Text="Чат" Grid.Column="2" Clicked="ShowChat"/>
+                </Grid>
+                <ScrollView Grid.Row="2" x:Name="Scroll">
+                    <VerticalStackLayout x:Name="Body" Spacing="10"/>
+                </ScrollView>
+                <Grid Grid.Row="3" x:Name="ChatBar" ColumnDefinitions="*,Auto" ColumnSpacing="6" IsVisible="False">
+                    <Entry x:Name="ChatEntry" Placeholder="Сообщение" MaxLength="200" Completed="SendChat"/>
+                    <Button Grid.Column="1" Text="Отправить" Clicked="SendChat"/>
+                </Grid>
+                <Label x:Name="Notice" Grid.Row="3" TextColor="#9F3927"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>WinExe</OutputType>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <WindowsPackageType>None</WindowsPackageType>
+    <ApplicationTitle>Catan</ApplicationTitle>
+    <ApplicationId>com.kp.catan</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <MauiAsset Include="Art/sea.png" LogicalName="sea.png" />
+    <MauiAsset Include="Art/*.jpg" LogicalName="%(Filename)%(Extension)" />
+    <ProjectReference Include="../Catan.Shared/Catan.Shared.csproj" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.82" />
+  </ItemGroup>
+</Project>
